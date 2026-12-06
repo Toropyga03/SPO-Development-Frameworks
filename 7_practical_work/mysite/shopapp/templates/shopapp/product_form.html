@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create product</title>
+</head>
+<body>
+    <h1>Create new product</h1>
+    <div>
+        <form method='post'>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type ="submit">Create</button>
+        </form>
+    </div>
+    <div>
+        <a href="{% url 'shopapp:products' %}">Back to Products list</a>
+    </div>
+</body>
+</html>
