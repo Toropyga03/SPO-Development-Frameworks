@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product #{{ product.pk }}</title>
+</head>
+<body>
+    <h1>Product <strong>{{  product.name }}  </strong></h1>
+    <div>
+        <div>Description:<br><em>{{ product.description }}</em></div>
+        <div>Price: {{ product.price }}</div>
+        <div>Discount: {{ product.discount }}</div>
+        <div>Is_archived?: {{ product.archived }}</div>
+    </div>
+    {% if perms.shopapp.change_product %}
+        <div>
+            <a href="{% url 'shopapp:product_update' pk=product.pk %}">Update product</a>&nbsp;
+        </div>
+    {% endif %}
+        <div>
+        <a href="{% url 'shopapp:product_delete' pk=product.pk %}">Archive product</a>&nbsp;
+    </div>
+    <div>
+        <a href="{% url 'shopapp:products' %}">Back to products list</a>
+    </div> 
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} About me {% endblock %}</title>
+  </head>
+  <body>
+    {% block body %} {% csrf_token %}
+
+    <h1>User info</h1>
+    {% if user.is_authenticated %}
+    <h2>Detail</h2>
+    <p>Username: {{ user.username }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Bio:</p>{{ user.profile.bio }}
+    {% else %}
+    <h2>User is anonimus</h2>
+    {% endif %} {% endblock %}
+  </body>
+</html>
