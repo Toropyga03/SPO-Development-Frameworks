@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} Users {% endblock %}</title>
+  </head>
+  <body>
+    {% block body %}
+    <h1>Users</h1>
+    {% if users_with_profiles %}
+      <ul>
+      {% for up in users_with_profiles %}
+        <li>
+          <a href="{% url 'myauth:user_detail' up.user.pk %}">
+            {% if up.profile.avatar %}
+              <img src="{{ up.profile.avatar.url }}" alt="Avatar" style="max-width: 50px; max-height: 50px;" />
+            {% else %}
+              <span>[No avatar]</span>
+            {% endif %}
+            {{ up.user.username }}
+          </a>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>Пользователи отсутствуют</p>
+    {% endif %}
+    {% endblock %}
+  </body>
+</html>
