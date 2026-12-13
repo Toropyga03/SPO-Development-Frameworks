@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update order</title>
+</head>
+<body>
+    <h1>Update order</h1>
+    <div>
+        <form method='post'>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type ="submit">Update</button>
+        </form>
+    </div>
+    <div>
+        <a href="{% url 'shopapp:order-details' pk=object.pk %}">Back to order #{{ object.pk }}</a>
+    </div>
+</body>
+</html>
