@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} {{ user.username }} {% endblock %}</title>
+  </head>
+  <body>
+    {% block body %}
+    <h1>User Profile</h1>
+    <p>Username: {{ user.username }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+
+    {% if profile %}
+      <p>Bio: {{ profile.bio }}</p>
+
+      <h2>Avatar</h2>
+      {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="Avatar" style="max-width: 200px; max-height: 200px;" />
+      {% else %}
+        <p>Аватарка отсутствует</p>
+      {% endif %}
+    {% else %}
+      <p>Профиль не заполнен</p>
+    {% endif %}
+
+    {% if can_edit %}
+      <h2>Update profile</h2>
+      <a href="{% url 'myauth:user_update' user.pk %}">Обновить профиль</a>
+    {% endif %}
+
+    <br/>
+    <a href="{% url 'myauth:users_list' %}">Назад к списку пользователей</a>
+    {% endblock %}
+  </body>
+</html>

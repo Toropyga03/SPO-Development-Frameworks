@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список статей</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .article {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .article h2 {
+            margin-top: 0;
+        }
+        .article-meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        .tags {
+            margin-top: 8px;
+        }
+        .tag {
+            display: inline-block;
+            background: #e0e0e0;
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-right: 4px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список статей</h1>
+
+    {% for article in article_list %}
+        <div class="article">
+            <h2>{{ article.title }}</h2>
+            <div class="article-meta">
+                <p>Дата публикации: {{ article.pub_date|date:"d.m.Y H:i" }}</p>
+                <p>Автор: {{ article.author.name }}</p>
+                <p>Категория: {{ article.category.name }}</p>
+            </div>
+            <div class="tags">
+                {% for tag in article.tags.all %}
+                    <span class="tag">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; Первая</a>
+                <a href="?page={{ page_obj.previous_page_number }}">Предыдущая</a>
+            {% endif %}
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Следующая</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">Последняя &raquo;</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

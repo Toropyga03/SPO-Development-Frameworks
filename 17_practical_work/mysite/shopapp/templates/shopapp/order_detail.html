@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order #{{ object.pk }} details</title>
+  </head>
+  <body>
+    <h1>Order #{{ object.pk }}</h1>
+    <ul>
+      <li>
+        <strong>Order {{ object.id }}</strong> by {{ object.user.username }}<br />
+        Address: {{ object.delivery_address }}<br />
+        Products:
+        <ul>
+          {% for product in object.products.all %}
+          <li><a href="{% url 'shopapp:product-details' pk=product.pk %}">{{ product.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ul>
+    <div>
+      <a href="{% url 'shopapp:order_update' pk=object.pk %}">Update Order</a>&nbsp;
+      <a href="{% url 'shopapp:order_delete' pk=object.pk %}">Delete Order</a>&nbsp;
+      <a href="{% url 'shopapp:orders' %}">Back to orders list</a>
+    </div>
+  </body>
+</html>
