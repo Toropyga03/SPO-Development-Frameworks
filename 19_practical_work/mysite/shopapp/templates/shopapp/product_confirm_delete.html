@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm archive {{ object.name }}</title>
+</head>
+<body>
+    <h1>Archive the item {{ object.name }}?</h1>
+    <br>
+    <div>
+        <a href="{% url 'shopapp:product-details' pk=object.pk %}">Back to product</a>
+    </div>
+    <br>
+    <div>
+        <form method='POST'>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type ='submit'>Archive</button>
+        </form>
+    </div>
+</body>
+</html>

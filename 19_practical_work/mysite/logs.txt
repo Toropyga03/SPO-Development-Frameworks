@@ -1,0 +1,1 @@
+[INFO] 2026-12-19 18:22:07,384 django.utils.autoreload: Watching for file changes with StatReloader

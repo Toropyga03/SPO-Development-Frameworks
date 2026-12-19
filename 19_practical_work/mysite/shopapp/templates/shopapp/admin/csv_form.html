@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    .import-form {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 4px;
+    }
+    .import-form h2 {
+        margin-bottom: 15px;
+    }
+    .import-form .form-row {
+        margin-bottom: 15px;
+    }
+    .import-form .submit-row {
+        margin-top: 20px;
+    }
+    .help-text {
+        font-size: 0.85em;
+        color: #666;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="import-form">
+    <h2>Импорт заказов из CSV</h2>
+    <p class="help-text">
+        Формат CSV: <code>delivery_address,promo_code,user_id,product_ids</code><br>
+        <code>product_ids</code> — список ID товаров через запятую (например: 1,2,3)
+    </p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="{{ form.csv_file.id_for_label }}">{{ form.csv_file.label }}:</label>
+            {{ form.csv_file }}
+        </div>
+        <div class="submit-row">
+            <input type="submit" value="Импортировать" class="default" />
+        </div>
+    </form>
+</div>
+{% endblock %}
